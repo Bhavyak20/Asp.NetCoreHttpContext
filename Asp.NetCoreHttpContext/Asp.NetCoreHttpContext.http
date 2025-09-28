@@ -1,0 +1,6 @@
+@Asp.NetCoreHttpContext_HostAddress = http://localhost:5159
+
+GET {{Asp.NetCoreHttpContext_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
