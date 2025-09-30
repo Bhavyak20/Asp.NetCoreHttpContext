@@ -16,21 +16,17 @@ namespace Asp.NetCoreHttpContext
 
         public async Task InvokeAsync(HttpContext context)
         {
-            var httpContextHeaders = context.Request.Headers;
-            var httpRequestBody = context.Request.Body;
-            var httpContextPath = context.Request.Path;
-            var httpContextQueryString = context.Request.QueryString; // ✅ correct
+            //var httpContextHeaders = context.Request.Headers;
+            //var httpRequestBody = context.Request.Body;
+            //var httpContextPath = context.Request.Path;
+            //var httpContextQueryString = context.Request.QueryString; // ✅ correct
 
-            Console.WriteLine("==========Request headers =================");
-            Console.WriteLine($"Headers : {httpContextHeaders}");
-            Console.WriteLine($"Body    : {httpRequestBody}");
-            Console.WriteLine($"Path    : {httpContextPath}");
-            Console.WriteLine($"Query   : {httpContextQueryString}");
-            Console.WriteLine("=====================================");
-
-            await _next(context);
-
-
+            //Console.WriteLine("==========Request headers =================");
+            //Console.WriteLine($"Headers : {httpContextHeaders}");
+            //Console.WriteLine($"Body    : {httpRequestBody}");
+            //Console.WriteLine($"Path    : {httpContextPath}");
+            //Console.WriteLine($"Query   : {httpContextQueryString}");
+            //Console.WriteLine("=====================================");
 
             context.Response.OnStarting(() =>
             {
@@ -41,6 +37,8 @@ namespace Asp.NetCoreHttpContext
 
                 return Task.CompletedTask;
             });
+
+            await _next(context);
 
         }
     }

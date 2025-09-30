@@ -18,8 +18,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseMiddleware<HttpContextMiddleware>();
+//app.UseMiddleware<HttpContextMiddleware>();
+app.UseHttpContextMiddleware();
+app.UseLoggingMiddleware();
 app.UseHttpsRedirection();
+
 
 app.UseAuthorization();
 
